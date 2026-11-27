@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica, Arial, sans-serif">
+  <title>Rewind architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#f8fafc"/>
+  <text x="480" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Rewind: a private workspace per visitor, with time travel inside it</text>
+
+  <!-- Browser -->
+  <rect x="30" y="190" width="170" height="130" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="115" y="222" text-anchor="middle" font-size="16" font-weight="bold" fill="#0c4a6e">Browser</text>
+  <text x="115" y="246" text-anchor="middle" font-size="13" fill="#0c4a6e">private workspace</text>
+  <text x="115" y="264" text-anchor="middle" font-size="13" fill="#0c4a6e">(signed cookie)</text>
+  <text x="115" y="286" text-anchor="middle" font-size="13" fill="#0c4a6e">optional account</text>
+
+  <!-- Sprite -->
+  <rect x="250" y="55" width="470" height="470" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+  <text x="485" y="82" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Fly.io Sprite</text>
+
+  <rect x="270" y="96" width="430" height="56" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="485" y="119" text-anchor="middle" font-size="15" font-weight="bold" fill="#3b0764">Tenancy dispatcher</text>
+  <text x="485" y="139" text-anchor="middle" font-size="13" fill="#3b0764">cookie to workspace, CSRF guard, throttles, caps</text>
+
+  <rect x="270" y="170" width="430" height="56" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="485" y="193" text-anchor="middle" font-size="15" font-weight="bold" fill="#3b0764">Per-workspace engine (FastAPI)</text>
+  <text x="485" y="213" text-anchor="middle" font-size="13" fill="#3b0764">proposals, approve, apply, history, branches</text>
+
+  <rect x="270" y="244" width="430" height="56" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="485" y="267" text-anchor="middle" font-size="15" font-weight="bold" fill="#78350f">Claude Code (headless, read-only)</text>
+  <text x="485" y="287" text-anchor="middle" font-size="13" fill="#78350f">no write, shell or web tools; returns text / JSON</text>
+
+  <rect x="270" y="318" width="430" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="485" y="341" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">Per-workspace disk + event log</text>
+  <text x="485" y="361" text-anchor="middle" font-size="13" fill="#14532d">You / AI actor, before and after paths + hashes</text>
+
+  <rect x="270" y="392" width="430" height="56" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="485" y="415" text-anchor="middle" font-size="15" font-weight="bold" fill="#134e4a">Per-workspace snapshots (CAS)</text>
+  <text x="485" y="435" text-anchor="middle" font-size="13" fill="#134e4a">deduplicated, plus the branch registry</text>
+
+  <rect x="270" y="462" width="430" height="46" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="485" y="482" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">Sprite checkpoints</text>
+  <text x="485" y="500" text-anchor="middle" font-size="12" fill="#7f1d1d">whole-machine backups on every deploy</text>
+
+  <!-- Connector + Pinecone -->
+  <rect x="755" y="165" width="175" height="66" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="842" y="193" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Sprites connector</text>
+  <text x="842" y="213" text-anchor="middle" font-size="12" fill="#0f172a">no API key on the Sprite</text>
+
+  <rect x="755" y="290" width="175" height="80" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <text x="842" y="318" text-anchor="middle" font-size="16" font-weight="bold" fill="#831843">Pinecone</text>
+  <text x="842" y="340" text-anchor="middle" font-size="13" fill="#831843">AI memory,</text>
+  <text x="842" y="357" text-anchor="middle" font-size="13" fill="#831843">namespace per workspace</text>
+
+  <!-- Arrows -->
+  <line x1="200" y1="255" x2="248" y2="255" stroke="#475569" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="224" y="244" text-anchor="middle" font-size="11" fill="#475569">HTTPS</text>
+  <line x1="700" y1="198" x2="753" y2="198" stroke="#475569" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="842" y1="231" x2="842" y2="288" stroke="#475569" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+</svg>

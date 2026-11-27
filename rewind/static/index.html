@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rewind</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cff'/%3E%3Cstop offset='1' stop-color='%233d7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M7.3 16a8.7 8.7 0 1 0 2.6-6.2' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M6.7 5.9v5.3H12' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<script>
+  // Theme before first paint: "light" / "dark" pin it; anything else follows the system.
+  try { const t = localStorage.getItem("rw_theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rw-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6bff"/><stop offset=".55" stop-color="#6a5cff"/><stop offset="1" stop-color="#3d7bff"/></linearGradient>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7M12 16.8v.2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2z"/><path d="M4 19.5a2 2 0 0 0 2 2h13v-4"/><path d="M8.5 8h6"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12a6.5 6.5 0 1 0 1.9-4.6"/><path d="M5 4.5v4h4"/><path d="M12 8.6V12l2.4 1.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="8" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.6"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.6"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.6"/></symbol>
+    <symbol id="i-docs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.4-1.5-2.4 1.5-2.4-1.5-2.4 1.5L6 20.5z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4v4h4"/><path d="M12 8v4.2l2.8 1.8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M9.5 6.5V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3v1.7"/><path d="M6.5 6.5l.8 12.2a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8l.8-12.2M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4.5 9.5 9 5"/><path d="M4.5 9.5h10a5 5 0 0 1 0 10H11"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 4.5-4.5L15 5"/><path d="M19.5 9.5h-10a5 5 0 0 0 0 10H13"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 14.5v3a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5a2 2 0 0 1 2-2h1.8l1.4-2h5.6l1.4 2H18a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4"/><path d="M5.5 4.5h11l-2.2 4 2.2 4h-11"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8c.5 4.7 2.5 6.7 7.2 7.2-4.7.5-6.7 2.5-7.2 7.2-.5-4.7-2.5-6.7-7.2-7.2 4.7-.5 6.7-2.5 7.2-7.2z"/><path d="M18.6 15.2c.2 1.9 1 2.7 2.9 2.9-1.9.2-2.7 1-2.9 2.9-.2-1.9-1-2.7-2.9-2.9 1.9-.2 2.7-1 2.9-2.9z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6 5 12l6 6"/><path d="M19 6l-6 6 6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r=".9" fill="currentColor"/><circle cx="4.8" cy="12" r=".9" fill="currentColor"/><circle cx="4.8" cy="17.5" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5h5.5V10M19.5 4.5 11 13"/><path d="M17 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4M12 17v.3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></symbol>
+    <symbol id="i-recover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4v4h4"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 6l-8 6 8 6z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-rename" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h7M4 17h9"/><path d="m15.5 17.5 4-4-2-2-4 4v2z"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><rect x="3.5" y="4" width="7" height="16" rx="1.8"/><rect x="13.5" y="4" width="7" height="16" rx="1.8"/><path d="M6 9h2M6 12.5h2M16 9h2M16 12.5h2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5h16M7 12h10M10 17.5h4"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="5.5" r="2.2"/><circle cx="6.5" cy="18.5" r="2.2"/><circle cx="17.5" cy="7.5" r="2.2"/><path d="M6.5 7.7v8.6"/><path d="M17.5 9.7c0 4.3-4.2 4.6-8.6 6.9"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <aside id="sidebar" class="sidebar" aria-label="Navigation">
+    <div class="brand">
+      <svg class="rw-logo" viewBox="0 0 32 32" aria-hidden="true"><rect class="rw-tile" width="32" height="32" rx="9"/><g class="rw-loop"><path d="M7.3 16a8.7 8.7 0 1 0 2.6-6.2"/><path d="M6.7 5.9v5.3H12"/></g><g class="rw-reel"><circle cx="16" cy="16" r="4.3"/><circle class="rw-hole" cx="16" cy="13.9" r="1"/><circle class="rw-hole" cx="17.8" cy="17.05" r="1"/><circle class="rw-hole" cx="14.2" cy="17.05" r="1"/></g></svg>
+      <span class="wordmark">Rewind</span>
+    </div>
+    <nav class="nav" aria-label="Views">
+      <button type="button" class="nav-item" data-view="overview"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Overview</span></button>
+      <button type="button" class="nav-item" data-view="docs"><svg aria-hidden="true"><use href="#i-docs"/></svg><span>My Documents</span><em class="count" id="n-docs"></em></button>
+      <button type="button" class="nav-item" data-view="receipts"><svg aria-hidden="true"><use href="#i-receipt"/></svg><span>Receipts</span><em class="count" id="n-receipts"></em></button>
+      <button type="button" class="nav-item" data-view="history"><svg aria-hidden="true"><use href="#i-history"/></svg><span>Rewind History</span></button>
+      <button type="button" class="nav-item" data-view="trash"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Trash</span><em class="badge" id="n-trash" hidden></em></button>
+    </nav>
+    <div class="side-foot">
+      <div class="promise">
+        <svg aria-hidden="true"><use href="#i-restore"/></svg>
+        <p>Every change I make is a step you can see and undo.</p>
+      </div>
+      <button type="button" class="nav-item" data-view="settings"><svg aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="bar">
+      <div class="bar-row">
+        <span class="mobile-only mlogo"><svg class="rw-logo" viewBox="0 0 32 32" aria-hidden="true"><rect class="rw-tile" width="32" height="32" rx="9"/><g class="rw-loop"><path d="M7.3 16a8.7 8.7 0 1 0 2.6-6.2"/><path d="M6.7 5.9v5.3H12"/></g><g class="rw-reel"><circle cx="16" cy="16" r="4.3"/><circle class="rw-hole" cx="16" cy="13.9" r="1"/><circle class="rw-hole" cx="17.8" cy="17.05" r="1"/><circle class="rw-hole" cx="14.2" cy="17.05" r="1"/></g></svg></span>
+        <h1 id="vtitle">Overview</h1>
+        <button id="mem" class="pill" type="button" role="status" hidden>Getting your workspace ready…</button>
+        <span class="grow"></span>
+        <button class="btn sm acct-btn" id="acct-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="acct-panel">Sign in</button>
+        <button class="ibtn" id="help-btn" type="button" data-view="about" aria-label="About Rewind and keyboard shortcuts" title="About Rewind (?)"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+        <button class="ibtn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="tt-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="tt-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <button class="ibtn mobile-only" type="button" data-view="settings" aria-label="Settings"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+        <button class="ibtn desk-only" id="copilot-toggle" type="button" aria-label="Show or hide the copilot" aria-pressed="true" title="Copilot"><svg aria-hidden="true"><use href="#i-panel"/></svg></button>
+      </div>
+      <div class="upbar" id="upbar" hidden role="progressbar" aria-label="Uploading" aria-valuemin="0" aria-valuemax="100"><i id="upfill"></i></div>
+    </header>
+
+    <div class="stage" id="stage">
+      <section class="view" id="overview" data-view="overview" aria-labelledby="vtitle"></section>
+
+      <section class="view" id="docs" data-view="docs" hidden>
+        <div class="intake" id="intake">
+          <button id="drop" type="button" class="drop">
+            <svg aria-hidden="true"><use href="#i-upload"/></svg>
+            <span><strong>Drop documents here</strong> <span class="muted">or click to choose files. PDFs and photos work best.</span></span>
+          </button>
+          <button class="btn" id="snap" type="button"><svg aria-hidden="true"><use href="#i-camera"/></svg>Snap a receipt</button>
+        </div>
+        <input id="picker" type="file" multiple hidden>
+        <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+        <div class="searchbar" id="searchbar">
+          <form class="sbox" id="sform" role="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search or ask, e.g. when does my lease end?" maxlength="500" autocomplete="off" aria-label="Search or ask about your documents" enterkeyhint="search"><button class="sgo" id="sgo" type="submit" aria-label="Search"><span>Search</span><kbd aria-hidden="true">Enter</kbd></button></form>
+          <div class="sfilters" id="sfilters" role="group" aria-label="Search filters"></div>
+        </div>
+        <div id="dupbanner" hidden></div>
+        <div class="selbar" id="selbar" hidden></div>
+        <div class="toolbar" id="doc-toolbar">
+          <div class="chips" id="folders" role="toolbar" aria-label="Filter by folder"></div>
+          <div class="seg" role="group" aria-label="Layout">
+            <button type="button" class="seg-b" data-layout="grid" aria-label="Grid" title="Grid"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
+            <button type="button" class="seg-b" data-layout="list" aria-label="List" title="List"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+        <div id="tree"></div>
+      </section>
+
+      <section class="view" id="history" data-view="history" hidden>
+        <div class="hist-head">
+          <div>
+            <p class="lede">Every step on one tape. Pick a point to see exactly what changed, then restore to it in one click.</p>
+          </div>
+          <button class="btn primary" id="save-cp" type="button"><svg aria-hidden="true"><use href="#i-flag"/></svg>Save checkpoint</button>
+        </div>
+        <div class="vh">
+          <ol class="tape" id="tape" aria-label="Rewind history"></ol>
+          <aside class="vh-detail" id="hist-detail" aria-label="Selected checkpoint" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="view" id="trash" data-view="trash" hidden>
+        <div class="hist-head">
+          <p class="lede">Documents you delete wait here. Recover them any time, or empty the Trash for good.</p>
+          <button class="btn danger-ghost" id="empty-trash" type="button" disabled><svg aria-hidden="true"><use href="#i-trash"/></svg>Empty trash</button>
+        </div>
+        <div id="trash-list"></div>
+      </section>
+
+      <section class="view" id="settings" data-view="settings" hidden>
+        <div class="set-group">
+          <h2>Appearance</h2>
+          <div class="set-row">
+            <div><b>Theme</b><p>Follow your device, or pick one.</p></div>
+            <div class="seg wide" role="radiogroup" aria-label="Theme" id="theme-seg">
+              <button type="button" class="seg-b" role="radio" data-theme-set="system">System</button>
+              <button type="button" class="seg-b" role="radio" data-theme-set="light">Light</button>
+              <button type="button" class="seg-b" role="radio" data-theme-set="dark">Dark</button>
+            </div>
+          </div>
+        </div>
+        <div class="set-group">
+          <h2>Your workspace</h2>
+          <p class="set-note">Private to you. Documents, AI memory and timeline are all yours.</p>
+          <div class="set-row">
+            <div><b>Load sample documents</b><p>Add 11 fictional bills, letters and receipts so you can try everything safely.</p></div>
+            <button class="btn" id="load-set" type="button"><svg aria-hidden="true"><use href="#i-docs"/></svg>Load sample documents</button>
+          </div>
+          <div class="set-row">
+            <div><b>Remove sample documents</b><p>Move only the fictional samples to the Trash. Documents you added yourself stay where they are.</p><span class="undoable"><svg aria-hidden="true"><use href="#i-undo"/></svg>Undoable: recover them from the Trash, or rewind</span></div>
+            <button class="btn danger-ghost" id="remove-samples" type="button"><svg aria-hidden="true"><use href="#i-docs"/></svg>Remove samples</button>
+          </div>
+          <div class="set-row">
+            <div><b>Start fresh</b><p>Move every document, samples and your own, to the Trash and begin again with an empty workspace.</p><span class="undoable"><svg aria-hidden="true"><use href="#i-undo"/></svg>Undoable: recover them from the Trash, or rewind</span></div>
+            <button class="btn danger-ghost" id="start-fresh" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Start fresh</button>
+          </div>
+        </div>
+        <div class="set-group">
+          <h2>About Rewind</h2>
+          <div class="set-row">
+            <div><b>How Rewind works</b><p>The two layers of undo, what the AI can and can't do, your data, questions and keyboard shortcuts.</p></div>
+            <button class="btn" type="button" data-view="about"><svg aria-hidden="true"><use href="#i-book"/></svg>Read the guide</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="about" data-view="about" hidden>
+        <article class="guide">
+          <nav class="guide-toc" aria-label="On this page">
+            <a href="#g-what">What Rewind is</a>
+            <a href="#g-layers">Two layers of undo</a>
+            <a href="#g-ai">What the AI can do</a>
+            <a href="#g-safety">Your data and safety</a>
+            <a href="#g-faq">Questions</a>
+            <a href="#g-keys">Keyboard shortcuts</a>
+            <a href="#g-built">Built with</a>
+          </nav>
+          <div class="guide-body">
+            <section id="g-what" class="g-sec g-intro">
+              <h2>A paperwork assistant you can take back</h2>
+              <p>Rewind reads your bills, letters, contracts and receipts, files them into folders, tracks what's due and drafts replies. It's allowed to really change your files, and you can trust it with that because nothing it does is final.</p>
+              <p>Every step, yours or the AI's, lands on one timeline along the bottom of the screen. You can see who made it, which files it touched, and go back to any point in a click.</p>
+            </section>
+
+            <section id="g-layers" class="g-sec">
+              <h2>Two layers of undo</h2>
+              <p>Most mistakes need a scalpel. Some need a time machine. Rewind has both.</p>
+              <div class="layers">
+                <div class="layer">
+                  <div class="layer-h"><span class="lnum">1</span><div><b>Rewind one step</b><small>Precise</small></div></div>
+                  <div class="lane" aria-hidden="true">
+                    <span class="lchip">Upload</span><span class="lchip out">Sort</span><span class="lchip">Draft</span><span class="lchip">Checkpoint</span>
+                  </div>
+                  <p>Reverses just the changes one step made, like a sort that filed things wrongly. Everything you did after it stays exactly where it is. <b>Undo everything you just did</b> does the same for the AI's whole latest run, as one step.</p>
+                </div>
+                <div class="layer">
+                  <div class="layer-h"><span class="lnum">2</span><div><b>Travel in time</b><small>Your whole workspace</small></div></div>
+                  <div class="lane tl" aria-hidden="true">
+                    <i class="ld"></i><i class="ld on"></i><i class="ld"></i><i class="ld"></i><i class="ld here"></i>
+                    <svg class="arc" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M182 30 C150 2 70 2 58 26"/><path d="M50 18l8 9 9-7"/></svg>
+                  </div>
+                  <p>Restores every file in your workspace to how it was at any earlier point. It takes about a second, and only your workspace moves: nobody else is affected. Nothing is lost: the steps after it stay on the timeline, so you can come forward again. Do something new from there and it becomes a branch you can switch back from.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="g-ai" class="g-sec">
+              <h2>What the AI can do, and what it never does</h2>
+              <div class="aiwho">
+                <div class="can">
+                  <h3>It can</h3>
+                  <ul>
+                    <li>Read your documents and pull out who, what, how much and when it's due</li>
+                    <li>File and rename them into folders</li>
+                    <li>Answer questions and search inside every document</li>
+                    <li>Spot duplicates and suggest which copy to keep</li>
+                    <li>Draft letters and write a calendar of your deadlines</li>
+                    <li>Move documents to the Trash when you ask</li>
+                  </ul>
+                </div>
+                <div class="never">
+                  <h3>It never</h3>
+                  <ul>
+                    <li>Changes a file without a checkpoint first</li>
+                    <li>Applies a sort or a reorganisation without showing you the plan</li>
+                    <li>Empties the Trash: only you can do that</li>
+                    <li>Sends anything anywhere, browses the web or runs commands</li>
+                    <li>Writes to your files directly: it reads through a private, read-only copy</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="g-safety" class="g-sec">
+              <h2>Your data and safety</h2>
+              <ul class="facts">
+                <li><b>A private workspace for every visitor.</b> Your documents, the AI's memory of them and your timeline belong to you alone. Nobody else can see them, and nothing you do changes anyone else's workspace.</li>
+                <li><b>Cleanup.</b> When Rewind is full, workspaces unused for a while are removed: anonymous ones after 7 days idle, ones with an account after 30 days idle. Until then, yours is kept.</li>
+                <li><b>Optional account.</b> Create an account (an email and a password) to reopen your workspace from another device. Without one, your workspace stays in this browser.</li>
+                <li><b>Checkpoints of everything.</b> Before each step, your workspace is checkpointed, so a restore brings back every file byte for byte.</li>
+                <li><b>Read-only AI.</b> Claude sees your documents through a read-only copy. Only Rewind's own code moves or writes files, and every move is recorded.</li>
+                <li><b>Search memory.</b> To search by meaning, the text of your documents is indexed in Pinecone, kept apart per workspace. It's rebuilt from your files after every restore.</li>
+                <li><b>The infrastructure layer.</b> Underneath, Fly.io Sprite snapshots back up the whole machine. That is a separate safety net for the operator, not the way you travel in time.</li>
+              </ul>
+            </section>
+
+            <section id="g-faq" class="g-sec">
+              <h2>Questions</h2>
+              <div class="faq">
+                <details><summary>What happens to the steps after a point I go back to?</summary><p>They stay on the timeline, shown as steps you can redo. Go forward again with Redo, or by picking them in the dock. If you do something new instead, those steps become their own branch.</p></details>
+                <details><summary>What are branches?</summary><p>Go back and then do something different, and Rewind keeps both paths as branches, like save slots: switch between them from the branch button in the dock, and nothing on either path is lost.</p></details>
+                <details><summary>What's the difference between Undo and Rewind this?</summary><p>Undo travels the whole workspace back one point. Rewind this reverses only one step's changes and keeps everything you did after it.</p></details>
+                <details><summary>Can I undo everything the AI just did at once?</summary><p>Yes. Say “Undo everything you just did”, or use the chip in the copilot or the button in Rewind History. Every step of its latest run is reversed as one new step, which you can undo too.</p></details>
+                <details><summary>Will a rewind delete files I added later?</summary><p>Travelling in time shows the workspace exactly as it was, but the later state is saved first, so you can always come back to it.</p></details>
+                <details><summary>What if a file changed since the step I want to rewind?</summary><p>I skip that file rather than overwrite your newer work, and tell you which ones I skipped.</p></details>
+                <details><summary>Does the AI change anything without asking?</summary><p>Sorting, reorganising and edits are shown to you as a plan first. You approve all of it, some of it, or none.</p></details>
+                <details><summary>Is anything ever permanent?</summary><p>Emptying the Trash removes files from the Trash, but you can still rewind the timeline to before you emptied it. The one permanent case is cleanup: when Rewind is full, workspaces left unused for a while are removed for good (anonymous ones after 7 days idle, ones with an account after 30 days idle).</p></details>
+                <details><summary>How long does a rewind take?</summary><p>About a second. A stopwatch shows exactly how long while it runs.</p></details>
+                <details><summary>Can other people see my documents?</summary><p>No. Every visitor gets a private workspace with its own documents, AI memory and timeline. Going back in time only moves your workspace.</p></details>
+                <details><summary>Do I need an account?</summary><p>No. An account is optional: it lets you open your workspace from another device. Use Sign in at the top right. Without one, your workspace stays in this browser.</p></details>
+                <details><summary>What are Sprite snapshots, then?</summary><p>Rewind runs on a Fly.io Sprite, which can snapshot the whole machine. That backs up the infrastructure underneath. Your own undo and time travel work per workspace.</p></details>
+                <details><summary>Which files work best?</summary><p>PDFs and photos of paperwork, including receipts snapped with your phone's camera. Up to 20 files at a time, 10 MB each.</p></details>
+              </div>
+            </section>
+
+            <section id="g-keys" class="g-sec">
+              <h2>Keyboard shortcuts</h2>
+              <dl class="keys">
+                <div><dt><kbd>U</kbd></dt><dd>Undo the last step</dd></div>
+                <div><dt><kbd>R</kbd></dt><dd>Redo</dd></div>
+                <div><dt><kbd>/</kbd></dt><dd>Ask the copilot</dd></div>
+                <div><dt><kbd>G</kbd> <kbd>H</kbd></dt><dd>Go to Rewind History</dd></div>
+                <div><dt><kbd>?</kbd></dt><dd>Open this guide</dd></div>
+                <div><dt><kbd>Esc</kbd></dt><dd>Close a preview or the copilot sheet</dd></div>
+              </dl>
+            </section>
+
+            <section id="g-built" class="g-sec">
+              <h2>Built with</h2>
+              <ul class="built">
+                <li><b>Fly.io Sprites</b><span>The machine Rewind runs on, with whole-machine snapshots as the infrastructure layer.</span></li>
+                <li><b>Claude Code</b><span>Reads and understands your paperwork, and helped build Rewind.</span></li>
+                <li><b>Pinecone</b><span>Memory for searching your documents by meaning.</span></li>
+              </ul>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <section class="preview" id="preview" hidden aria-label="Document preview"></section>
+      <div class="warm" id="warm" hidden role="status" aria-live="polite">
+        <div class="warm-sk" aria-hidden="true">
+          <div class="sk warm-hero"></div>
+          <div class="warm-row"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+          <div class="warm-cols"><div class="sk"></div><div class="sk"></div></div>
+        </div>
+        <div class="warm-note"><span class="warm-spin" aria-hidden="true"></span><div><b>Getting your workspace ready…</b><small>Reading your documents back into memory so search and answers work.</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="copilot" class="copilot" aria-label="Copilot">
+    <div class="co-head">
+      <span class="co-mark"><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
+      <div><b>Copilot</b><small>Ask about your documents, or tell me what to do</small></div>
+      <span class="grow"></span>
+      <button class="ibtn co-close" id="co-close" type="button" aria-label="Close the copilot"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <div class="compose">
+      <div id="chips" class="sugg" aria-label="Suggestions"></div>
+      <form id="form" class="ask">
+        <input type="text" id="msg" placeholder="Ask, or tell me what to do" autocomplete="off" aria-label="Message">
+        <button id="send" type="submit" aria-label="Send"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+      </form>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <footer class="dock" id="dock" aria-label="Timeline">
+    <div class="transport" role="group" aria-label="Undo and redo">
+      <button class="tbtn" id="undo" type="button" disabled title="Nothing to undo"><svg aria-hidden="true"><use href="#i-undo"/></svg><span class="tl"><b>Undo</b><small id="undo-what">Nothing to undo</small></span></button>
+      <button class="tbtn" id="redo" type="button" disabled title="Nothing to redo"><svg aria-hidden="true"><use href="#i-redo"/></svg><span class="tl"><b>Redo</b><small id="redo-what">Nothing to redo</small></span></button>
+    </div>
+    <div class="strip" id="stripwrap"><ol id="timeline" aria-label="Points in time"></ol></div>
+    <button class="brbtn" id="branch-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="brpanel" title="Branches: other paths you've taken"><svg class="bico" aria-hidden="true"><use href="#i-branch"/></svg><span class="bt"><small>Branch</small><b id="branch-name">Main</b></span><em class="bcount" id="branch-count" hidden></em><svg class="bchev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <div class="step" id="stepbox" tabindex="0" title="Each step is one change on your timeline. Step 0 is the beginning, before anything changed."><span class="lbl">Step</span><b id="digits" aria-live="polite">0</b></div>
+  </footer>
+
+  <nav class="tabbar" aria-label="Views">
+    <button type="button" class="tab" data-view="overview"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Overview</span></button>
+    <button type="button" class="tab" data-view="docs"><svg aria-hidden="true"><use href="#i-docs"/></svg><span>Documents</span></button>
+    <button type="button" class="tab" data-view="receipts"><svg aria-hidden="true"><use href="#i-receipt"/></svg><span>Receipts</span></button>
+    <button type="button" class="tab" data-view="history"><svg aria-hidden="true"><use href="#i-history"/></svg><span>History</span></button>
+    <button type="button" class="tab" data-view="trash"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Trash</span><em class="badge" id="n-trash-m" hidden></em></button>
+  </nav>
+  <button type="button" class="fab" id="fab" aria-label="Open the copilot"><svg aria-hidden="true"><use href="#i-spark"/></svg><span>Ask Rewind</span></button>
+</div>
+
+<div id="pop" role="dialog" hidden></div>
+<div id="brpanel" role="dialog" aria-label="Branches" hidden></div>
+<dialog id="dlg" class="dlg"></dialog>
+<dialog id="dupdlg" class="dlg wide" aria-labelledby="dup-title"></dialog>
+<div id="notices" class="notices" aria-live="polite"></div>
+<div id="overlay" hidden>
+  <div class="ov-card">
+    <div class="ov-deck" aria-hidden="true">
+      <svg class="rw-logo ov-logo" viewBox="0 0 32 32" aria-hidden="true"><rect class="rw-tile" width="32" height="32" rx="9"/><g class="rw-loop"><path d="M7.3 16a8.7 8.7 0 1 0 2.6-6.2"/><path d="M6.7 5.9v5.3H12"/></g><g class="rw-reel"><circle cx="16" cy="16" r="4.3"/><circle class="rw-hole" cx="16" cy="13.9" r="1"/><circle class="rw-hole" cx="17.8" cy="17.05" r="1"/><circle class="rw-hole" cx="14.2" cy="17.05" r="1"/></g></svg>
+      <div class="ov-tape"></div>
+    </div>
+    <h2 id="ovtitle">Rewinding time…</h2>
+    <div class="watch" id="watch">0.0 s</div>
+    <p id="ovnote">Putting every file back exactly the way it was.</p>
+    <ol class="ov-steps" id="ovsteps" aria-label="Progress"></ol>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

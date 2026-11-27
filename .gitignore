@@ -1,0 +1,6 @@
+.superpowers/
+__pycache__/
+.venv/
+*.pyc
+.pytest_cache/
+samples/out/
