@@ -26,6 +26,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from rewind import actions, branches, calendar, history, insights, proposals
+from rewind.work import _listing as _filed_listing
 from rewind.activity import Activity
 from rewind.intents import CHECKPOINT_RE, JOB_RE, MY_DOCS_RE, classify
 from rewind.filing import deadline_rows
@@ -336,6 +337,19 @@ class Limits:
         deps.diff_slot = self.diff_slot
         deps.run_claude = self.limited(deps.run_claude, self.slots, ws_key=ws_key)
         deps.extract = self.limited(deps.extract, self.extract_slots, EXTRACT_WAIT, ws_key=ws_key)
+
+
+NEEDS_FILED = {"organise", "duplicates"}
+
+
+def empty_workspace_reply(inbox_count: int) -> str:
+    """Honest reply when a request needs filed documents and there are none yet."""
+    if inbox_count:
+        return (f"Your {inbox_count} document{'s are' if inbox_count != 1 else ' is'} still in the inbox, "
+                "so there's nothing filed for me to work on yet. Say “Sort my documents” and "
+                "I'll read and file them first.")
+    return ("Your workspace is empty — click “Load sample documents” or add your own, "
+            "and I'll get to work.")
 
 
 def create_app(root: Path, deps: Deps, restore_delay: float = 1.0,
@@ -1035,6 +1049,12 @@ def create_app(root: Path, deps: Deps, restore_delay: float = 1.0,
     @app.post("/chat")
     def chat(body: ChatIn):
         kind = classify(body.message)
+        if kind in NEEDS_FILED and not _filed_listing(root):
+            inbox = [n for n in _tree(root / "inbox") if "/" not in n and not n.startswith(".")]
+            if inbox and kind == "organise":
+                kind = "job"  # nothing filed yet: "organise my documents" means sort the inbox
+            else:
+                return {"reply": empty_workspace_reply(len(inbox)), "kind": "answer"}
         if kind == "organise":
             inbox = [n for n in _tree(root / "inbox") if "/" not in n and not n.startswith(".")]
             if inbox and JOB_RE.match(body.message) and not MY_DOCS_RE.search(body.message):

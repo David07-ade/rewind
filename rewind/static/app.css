@@ -1213,25 +1213,25 @@ button.pill { border: 0; font: inherit; font-size: 12px; font-weight: 550; curso
 .sgo:hover { background: var(--hover); color: var(--ink); }
 .sbox.typed .sgo { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -8px var(--glow); }
 .sbox.typed .sgo kbd { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .28); color: #fff; }
-.answer { position: relative; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--accent-line); background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 70%, var(--raised)), color-mix(in srgb, var(--raised) 92%, transparent) 70%); box-shadow: var(--shadow-2); overflow: hidden; }
-.answer.enter { animation: hd-in .22s cubic-bezier(.2, .8, .2, 1); }
-.answer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad); }
-.answer.err { border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); background: color-mix(in srgb, var(--warn-soft) 55%, var(--raised)); }
-.answer.err::before { background: var(--warn); }
+section.answer { position: relative; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--accent-line); background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) 70%, var(--raised)), color-mix(in srgb, var(--raised) 92%, transparent) 70%); box-shadow: var(--shadow-2); overflow: hidden; }
+section.answer.enter { animation: hd-in .22s cubic-bezier(.2, .8, .2, 1); }
+section.answer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad); }
+section.answer.err { border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); background: color-mix(in srgb, var(--warn-soft) 55%, var(--raised)); }
+section.answer.err::before { background: var(--warn); }
 .ans-h { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; flex-wrap: wrap; }
 .ans-h b { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
 .ans-h .muted { font-size: 12.5px; }
 .ans-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--grad); color: #fff; box-shadow: 0 6px 14px -6px var(--glow); }
 .ans-ico svg { width: 14px; height: 14px; }
-.answer.err .ans-ico { background: var(--warn); box-shadow: none; }
-.answer.loading .ans-ico svg { animation: blink .7s ease-in-out infinite alternate; }
+section.answer.err .ans-ico { background: var(--warn); box-shadow: none; }
+section.answer.loading .ans-ico svg { animation: blink .7s ease-in-out infinite alternate; }
 .ans-tx { font-size: 14.5px; line-height: 1.55; color: var(--ink); max-width: 72ch; }
 .ans-tx p { margin: 0 0 6px; white-space: pre-wrap; }
 .ans-tx ul { margin: 0 0 6px; padding-left: 18px; }
-.answer.err .ans-tx { font-size: 13.5px; color: var(--ink-2); }
+section.answer.err .ans-tx { font-size: 13.5px; color: var(--ink-2); }
 .ans-sk { display: flex; flex-direction: column; gap: 9px; padding: 4px 0 2px; }
 .ans-sk i { display: block; height: 12px; border-radius: 6px; }
-.answer .srcs { margin-top: 10px; }
+section.answer .srcs { margin-top: 10px; }
 
 /* ---------- before/after comparison ---------- */
 .bacs { display: flex; flex-direction: column; gap: 10px; }
@@ -1391,3 +1391,6 @@ div.prow.thumbed { grid-template-columns: 22px minmax(0, 1fr) 46px; }
 .vh-detail::before { position: sticky; top: 0; z-index: 2; }
 .sect-h h2 { white-space: nowrap; }
 @media (max-width: 860px) { .results .sect-h { flex-wrap: wrap; } .results .sect-h .muted { flex: 1 1 0; min-width: 0; } }
+
+/* chat replies never shrink or clip, whatever their kind */
+#log > .msg { flex-shrink: 0; }
